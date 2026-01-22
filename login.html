@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion Admin - Stock-App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-header">
+            <a href="index.html" class="back-home">
+                <i class="fas fa-arrow-left"></i> Retour
+            </a>
+            <div class="logo-container">
+                <i class="fas fa-boxes logo-icon"></i>
+                <h1 class="logo">Stock-<span class="logo-highlight">App</span></h1>
+            </div>
+           
+        </div>
+
+        <div class="login-card">
+            <div class="login-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h2>Connexion Administrateur</h2>
+            <p class="login-instructions">Veuillez saisir vos identifiants d'administration</p>
+            
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="username">
+                        <i class="fas fa-user"></i> Nom d'utilisateur
+                    </label>
+                    <input type="text" id="username" name="username" required 
+                           placeholder="Entrez votre nom d'utilisateur">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">
+                        <i class="fas fa-key"></i> Mot de passe
+                    </label>
+                    <input type="password" id="password" name="password" required 
+                           placeholder="Entrez votre mot de passe">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Se connecter
+                </button>
+            </form>
+
+            <div class="login-footer">
+                <p>Problème de connexion ? <a href="https://wa.me/243993949340">Contactez le support</a></p>
+            </div>
+        </div>
+
+        <div class="login-alert" id="loginAlert" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="alertMessage"></span>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

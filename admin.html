@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de Bord Admin - Stock-App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container admin-container">
+        <!-- Admin Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <div class="admin-logo">
+                    <i class="fas fa-crown"></i>
+                    <h2>Admin Panel</h2>
+                </div>
+                <div class="admin-info">
+                    <i class="fas fa-user-circle"></i>
+                    <div>
+                        <span class="admin-name">Innovatech</span>
+                        <span class="admin-role">Administrateur</span>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="#" class="nav-item active" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Tableau de Bord</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-section="stocks">
+                            <i class="fas fa-boxes"></i>
+                            <span>Gestion des Stocks</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-section="categories">
+                            <i class="fas fa-tags"></i>
+                            <span>Catégories</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-section="sales">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Ventes</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-item" data-section="currency">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <span>Taux de Change</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="index.html" class="btn btn-outline btn-block">
+                    <i class="fas fa-home"></i> Accueil
+                </a>
+                <button class="btn btn-logout btn-block" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Top Bar -->
+            <div class="admin-topbar">
+                <div class="topbar-left">
+                    <h1 id="currentSection">Tableau de Bord</h1>
+                </div>
+                <div class="topbar-right">
+                    <div class="currency-info">
+                        <span>Taux : 1$ = <span id="adminExchangeRate">2300</span> FC</span>
+                        <button class="btn-edit-rate" id="editRateBtn">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                    </div>
+                    <div class="date-info">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span id="adminDate"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="admin-content" id="adminContent">
+                <!-- Dashboard Section (par défaut) -->
+                <div class="section-content" id="dashboardSection">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Ventes du Jour</h3>
+                                <p class="stat-number" id="salesToday">0 $</p>
+                                <p class="stat-subtext" id="salesTodayFC">0 FC</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-week"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Ventes de la Semaine</h3>
+                                <p class="stat-number" id="salesWeek">0 $</p>
+                                <p class="stat-subtext" id="salesWeekFC">0 FC</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Ventes du Mois</h3>
+                                <p class="stat-number" id="salesMonth">0 $</p>
+                                <p class="stat-subtext" id="salesMonthFC">0 FC</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-box"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Stocks Totaux</h3>
+                                <p class="stat-number" id="totalStocks">0</p>
+                                <p class="stat-subtext">Produits en stock</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="charts-section">
+                        <div class="chart-container">
+                            <h3>Ventes des 7 derniers jours</h3>
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Répartition par Catégorie</h3>
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="recent-activity">
+                        <h3>Activité Récente</h3>
+                        <div class="activity-list" id="recentActivity">
+                            <!-- Les activités seront chargées ici -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stocks Management Section -->
+                <div class="section-content" id="stocksSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>Gestion des Stocks</h2>
+                        <button class="btn btn-primary" id="addStockBtn">
+                            <i class="fas fa-plus"></i> Ajouter un Stock
+                        </button>
+                    </div>
+
+                    <div class="section-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchStockAdmin" placeholder="Rechercher un stock...">
+                        </div>
+                        <select id="categoryFilterAdmin" class="filter-select">
+                            <option value="">Toutes les catégories</option>
+                        </select>
+                        <select id="qualityFilter" class="filter-select">
+                            <option value="">Toutes les qualités</option>
+                            <option value="nouveau">Nouveau</option>
+                            <option value="bon">Bon</option>
+                            <option value="moyen">Moyen</option>
+                            <option value="bas">Bas</option>
+                        </select>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th><input type="checkbox" id="selectAll"></th>
+                                    <th>Photo</th>
+                                    <th>Nom</th>
+                                    <th>Catégorie</th>
+                                    <th>Quantité</th>
+                                    <th>Prix ($)</th>
+                                    <th>Prix (FC)</th>
+                                    <th>Qualité</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="stocksTableBody">
+                                <!-- Stocks will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="table-actions">
+                        <div class="selected-count">
+                            <span id="selectedCount">0</span> sélectionné(s)
+                        </div>
+                        <button class="btn btn-danger" id="deleteSelectedBtn" disabled>
+                            <i class="fas fa-trash"></i> Supprimer la sélection
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Categories Section -->
+                <div class="section-content" id="categoriesSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>Gestion des Catégories</h2>
+                        <button class="btn btn-primary" id="addCategoryBtn">
+                            <i class="fas fa-plus"></i> Nouvelle Catégorie
+                        </button>
+                    </div>
+
+                    <div class="categories-grid" id="categoriesGrid">
+                        <!-- Categories will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Sales Section -->
+                <div class="section-content" id="salesSection" style="display: none;">
+                    <div class="section-header">
+                        <h2>Gestion des Ventes</h2>
+                        <div class="sales-filter">
+                            <select id="salesPeriodFilter" class="filter-select">
+                                <option value="today">Ventes du Jour</option>
+                                <option value="week">Ventes de la Semaine</option>
+                                <option value="month">Ventes du Mois</option>
+                                <option value="all">Toutes les ventes</option>
+                            </select>
+                            <select id="salesStatusFilter" class="filter-select">
+                                <option value="">Tous les statuts</option>
+                                <option value="en_attente">En attente</option>
+                                <option value="valide">Validé</option>
+                                <option value="annule">Annulé</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Date</th>
+                                    <th>Produit</th>
+                                    <th>Quantité</th>
+                                    <th>Prix Unitaire</th>
+                                    <th>Total USD</th>
+                                    <th>Total FC</th>
+                                    <th>Statut</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesTableBodyAdmin">
+                                <!-- Sales will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="sales-summary-admin">
+                        <div class="summary-item">
+                            <span>Total des ventes :</span>
+                            <strong id="totalSalesAmount">0 $</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Ventes en attente :</span>
+                            <strong id="pendingSalesCount">0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Currency Section -->
+                <div class="section-content" id="currencySection" style="display: none;">
+                    <div class="currency-card">
+                        <div class="currency-header">
+                            <h3>Gestion du Taux de Change</h3>
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="currency-body">
+                            <div class="current-rate">
+                                <h4>Taux Actuel</h4>
+                                <p class="rate-display">1 USD = <span id="currentRate">2300</span> FC</p>
+                                <p class="rate-updated">Mis à jour : <span id="rateUpdated">--</span></p>
+                            </div>
+                            <div class="update-rate">
+                                <h4>Modifier le Taux</h4>
+                                <form id="updateRateForm">
+                                    <div class="form-group">
+                                        <label for="newRate">Nouveau taux (1 USD = ? FC)</label>
+                                        <input type="number" id="newRate" step="0.01" min="1" value="2300" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Mettre à jour
+                                    </button>
+                                </form>
+                            </div>
+                            <div class="rate-history">
+                                <h4>Historique des modifications</h4>
+                                <div class="history-list" id="rateHistory">
+                                    <!-- L'historique sera chargé ici -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    <!-- Stock Modal -->
+    <div class="modal" id="stockModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalStockTitle">Ajouter un Stock</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="stockForm">
+                    <input type="hidden" id="stockId">
+                    <div class="form-group">
+                        <label for="stockName">Nom du Stock *</label>
+                        <input type="text" id="stockName" required placeholder="Ex: Laptop HP EliteBook">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stockQuantity">Quantité *</label>
+                            <input type="number" id="stockQuantity" min="0" required placeholder="Ex: 10">
+                        </div>
+                        <div class="form-group">
+                            <label for="stockPrice">Prix ($) *</label>
+                            <input type="number" id="stockPrice" step="0.01" min="0" required placeholder="Ex: 899.99">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="stockCategory">Catégorie *</label>
+                            <select id="stockCategory" required>
+                                <option value="">Sélectionner une catégorie</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="stockQuality">Qualité *</label>
+                            <select id="stockQuality" required>
+                                <option value="nouveau">Nouveau</option>
+                                <option value="bon" selected>Bon</option>
+                                <option value="moyen">Moyen</option>
+                                <option value="bas">Bas</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="stockDescription">Description</label>
+                        <textarea id="stockDescription" rows="3" placeholder="Description du produit..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="stockPhoto">Photo (optionnel)</label>
+                        <input type="file" id="stockPhoto" accept="image/*">
+                        <div class="photo-preview" id="photoPreview"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelStock">Annuler</button>
+                <button class="btn btn-primary" id="saveStock">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div class="modal" id="categoryModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalCategoryTitle">Ajouter une Catégorie</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="categoryForm">
+                    <input type="hidden" id="categoryId">
+                    <div class="form-group">
+                        <label for="categoryName">Nom de la catégorie *</label>
+                        <input type="text" id="categoryName" required placeholder="Ex: Électronique">
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryDescription">Description</label>
+                        <textarea id="categoryDescription" rows="3" placeholder="Description de la catégorie..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelCategory">Annuler</button>
+                <button class="btn btn-primary" id="saveCategory">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Modal -->
+    <div class="modal" id="userModal">
+        <div class="modal-content">
+            
+                            
+
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelUser">Annuler</button>
+                <button class="btn btn-primary" id="saveUser">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="confirmTitle">Confirmation</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmMessage">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelConfirm">Non</button>
+                <button class="btn btn-danger" id="confirmAction">Oui, confirmer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification" style="display: none;">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationMessage"></span>
+    </div>
+
+    <script src="admin.js"></script>
+    <script src="server.js"></script>
+   
+</body>
+</html>

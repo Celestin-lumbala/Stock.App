@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Utilisateur - Stock-App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- User Header -->
+        <header class="user-header">
+            <div class="user-header-left">
+                <a href="index.html" class="back-link">
+                    <i class="fas fa-arrow-left"></i> Accueil
+                </a>
+                <div class="user-logo">
+                    <i class="fas fa-user-circle"></i>
+                    <div>
+                        <h1>Espace Utilisateur</h1>
+                        <p>Gestion des ventes du jour</p>
+                    </div>
+                </div>
+            </div>
+            <div class="user-header-right">
+                <div class="user-info">
+                    <div class="user-details">
+                        <span class="user-name" id="userName">Utilisateur</span>
+                        <span class="user-role" id="userRole">Innovatech</span>
+                    </div>
+                    <i class="fas fa-user-circle user-avatar"></i>
+                </div>
+                <div class="currency-display">
+                    <span id="currentDate"></span>
+                    <span class="currency-rate">1$ = <span id="exchangeRate">2300</span> FC</span>
+                </div>
+                <button class="btn btn-outline" id="refreshBtn">
+                    <i class="fas fa-sync-alt"></i> Actualiser
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="user-main">
+            <!-- Stats Section -->
+            <section class="user-stats">
+                <div class="stat-card user-stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-boxes"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Stocks Disponibles</h3>
+                        <p class="stat-number" id="availableStocks">0</p>
+                        <p class="stat-subtext">Produits en stock</p>
+                    </div>
+                </div>
+                <div class="stat-card user-stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Ventes du Jour</h3>
+                        <p class="stat-number" id="userSalesToday">0</p>
+                        <p class="stat-subtext">Articles vendus</p>
+                    </div>
+                </div>
+                <div class="stat-card user-stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Chiffre d'Affaires</h3>
+                        <p class="stat-number" id="userRevenue">0 $</p>
+                        <p class="stat-subtext" id="userRevenueFC">0 FC</p>
+                    </div>
+                </div>
+                <div class="stat-card user-stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Session Active</h3>
+                        <p class="stat-number" id="sessionTimer">00:00</p>
+                        <p class="stat-subtext">depuis connexion</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stocks Section -->
+            <section class="stocks-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-boxes"></i> Stocks Disponibles</h2>
+                    <div class="section-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchStock" placeholder="Rechercher un produit...">
+                        </div>
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">Toutes les catégories</option>
+                            <!-- Les catégories seront chargées dynamiquement -->
+                        </select>
+                        <button class="btn btn-outline" id="clearFilters">
+                            <i class="fas fa-times"></i> Effacer les filtres
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stocks-grid" id="stocksGrid">
+                    <!-- Les stocks seront chargés ici dynamiquement -->
+                </div>
+
+                <div class="stocks-info">
+                    <div class="info-item">
+                        <i class="fas fa-info-circle"></i>
+                        <span>Cliquez sur "Ajouter aux ventes" pour sélectionner un produit</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>Les produits en <span class="low-stock-text">rouge</span> sont en stock limité</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Today's Sales Section -->
+            <section class="sales-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-shopping-cart"></i> Panier des Ventes du Jour</h2>
+                    <div class="total-sales">
+                        <span>Total du panier : </span>
+                        <span class="total-amount" id="totalUSD">0 $</span>
+                        <span class="total-amount-fc" id="totalFC">0 FC</span>
+                    </div>
+                </div>
+
+                <div class="sales-table-container">
+                    <table class="sales-table">
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Catégorie</th>
+                                <th>Prix Unitaire</th>
+                                <th>Quantité</th>
+                                <th>Sous-total</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTableBody">
+                            <!-- Les ventes seront ajoutées ici dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="sales-summary">
+                    <div class="summary-grid">
+                        <div class="summary-item">
+                            <span>Nombre d'articles :</span>
+                            <strong id="totalItems">0</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Produits différents :</span>
+                            <strong id="uniqueProducts">0</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Total USD :</span>
+                            <strong id="summaryUSD">0 $</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Total FC :</span>
+                            <strong id="summaryFC">0 FC</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="sales-actions">
+                        <button class="btn btn-outline" id="clearCartBtn">
+                            <i class="fas fa-trash"></i> Vider le Panier
+                        </button>
+                        <button class="btn btn-primary" id="printReceiptBtn">
+                            <i class="fas fa-print"></i> Imprimer Reçu
+                        </button>
+                        <button class="btn btn-success" id="confirmSalesBtn">
+                            <i class="fas fa-check-circle"></i> Confirmer les Ventes
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sales-history">
+                    <h3><i class="fas fa-history"></i> Historique des Ventes Aujourd'hui</h3>
+                    <div class="history-list" id="salesHistory">
+                        <!-- L'historique sera chargé ici -->
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Quick Actions Bar -->
+        <div class="quick-actions">
+            <button class="quick-action" id="quickAddBtn" title="Ajout rapide">
+                <i class="fas fa-bolt"></i>
+                <span>Ajout Rapide</span>
+            </button>
+            <button class="quick-action" id="quickViewBtn" title="Vue rapide stock">
+                <i class="fas fa-eye"></i>
+                <span>Vue Stock</span>
+            </button>
+            <button class="quick-action" id="helpBtn" title="Aide">
+                <i class="fas fa-question-circle"></i>
+                <span>Aide</span>
+            </button>
+        </div>
+
+        <!-- Modal pour ajouter une vente -->
+        <div class="modal" id="addSaleModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="modalSaleTitle">Ajouter au Panier</h3>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="product-info" id="modalProductInfo">
+                        <!-- Info produit dynamique -->
+                    </div>
+                    <div class="form-group">
+                        <label for="saleQuantity">Quantité à vendre :</label>
+                        <div class="quantity-selector">
+                            <button class="quantity-btn minus" id="decreaseQuantity">-</button>
+                            <input type="number" id="saleQuantity" min="1" value="1" class="quantity-input">
+                            <button class="quantity-btn plus" id="increaseQuantity">+</button>
+                        </div>
+                        <div class="quantity-info">
+                            <span>Disponible: <strong id="availableQuantity">0</strong> unités</span>
+                            <span class="stock-status" id="stockStatus"></span>
+                        </div>
+                    </div>
+                    <div class="price-preview">
+                        <div class="price-item">
+                            <span>Prix unitaire :</span>
+                            <span id="unitPrice">0 $</span>
+                        </div>
+                        <div class="price-item">
+                            <span>Sous-total USD :</span>
+                            <strong id="previewUSD">0 $</strong>
+                        </div>
+                        <div class="price-item">
+                            <span>Sous-total FC :</span>
+                            <strong id="previewFC">0 FC</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" id="cancelSale">Annuler</button>
+                    <button class="btn btn-primary" id="addToCart">
+                        <i class="fas fa-cart-plus"></i> Ajouter au Panier
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Quick Add -->
+        <div class="modal" id="quickAddModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Ajout Rapide de Vente</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="quick-add-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="quickSearch" placeholder="Code ou nom du produit...">
+                    </div>
+                    <div class="quick-results" id="quickResults">
+                        <!-- Résultats de recherche rapide -->
+                    </div>
+                    <div class="quick-form">
+                        <div class="form-group">
+                            <label for="quickQuantity">Quantité :</label>
+                            <input type="number" id="quickQuantity" min="1" value="1">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" id="cancelQuickAdd">Annuler</button>
+                    <button class="btn btn-primary" id="confirmQuickAdd">Ajouter</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Aide -->
+        <div class="modal" id="helpModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Aide - Espace Utilisateur</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="help-content">
+                        <div class="help-section">
+                            <h4><i class="fas fa-box"></i> Comment ajouter une vente</h4>
+                            <ol>
+                                <li>Recherchez un produit dans la liste des stocks</li>
+                                <li>Cliquez sur "Ajouter aux ventes"</li>
+                                <li>Choisissez la quantité dans la fenêtre modale</li>
+                                <li>Confirmez l'ajout au panier</li>
+                            </ol>
+                        </div>
+                        <div class="help-section">
+                            <h4><i class="fas fa-shopping-cart"></i> Gestion du panier</h4>
+                            <ul>
+                                <li>Modifiez les quantités directement dans le tableau</li>
+                                <li>Supprimez des articles avec le bouton poubelle</li>
+                                <li>Videz complètement le panier si nécessaire</li>
+                                <li>Visualisez les totaux en temps réel</li>
+                            </ul>
+                        </div>
+                        <div class="help-section">
+                            <h4><i class="fas fa-check-circle"></i> Confirmation des ventes</h4>
+                            <p>Après avoir ajouté tous les produits, cliquez sur "Confirmer les Ventes" pour :</p>
+                            <ul>
+                                <li>Enregistrer définitivement les ventes</li>
+                                <li>Mettre à jour les quantités de stock</li>
+                                <li>Générer un reçu imprimable</li>
+                                <li>Ajouter à l'historique des ventes</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="closeHelp">Fermer</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Receipt Modal -->
+        <div class="modal" id="receiptModal">
+            <div class="modal-content receipt-content">
+                <div class="modal-header">
+                    <h3>Reçu de Vente</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="receipt" id="receiptContent">
+                        <!-- Le contenu du reçu sera généré ici -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" id="closeReceipt">Fermer</button>
+                    <button class="btn btn-primary" id="printReceipt">
+                        <i class="fas fa-print"></i> Imprimer
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification -->
+        <div class="notification" id="notification">
+            <i class="fas fa-check-circle"></i>
+            <span id="notificationMessage"></span>
+        </div>
+
+        <!-- Session Warning Modal -->
+        <div class="modal" id="sessionWarningModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Session Expirée</h3>
+                    <button class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p>Votre session utilisateur a expiré. Vous allez être redirigé vers la page d'accueil.</p>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-primary" id="redirectHome">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="user.js"></script>
+    <script src="cleanup.js" defer></script>
+</body>
+</html>
